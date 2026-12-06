@@ -1,0 +1,3 @@
+[console_scripts]
+matrix = matrix_cli.repl:main
+matrix-ui = matrix_ui.app:main

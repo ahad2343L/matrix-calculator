@@ -6,10 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "matrixlab"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["numpy"]
+dependencies = ["numpy", "rich"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.scripts]
+matrix = "matrix_cli.repl:main"
+matrix-ui = "matrix_ui.app:main"

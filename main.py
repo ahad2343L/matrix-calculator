@@ -68,17 +68,21 @@
 # if __name__ == "__main__":
 #     print(transpose_mat(A))
 
-import numpy as np
-from matrixlab import Matrix, MatrixError, SingularMatrixError
+# import numpy as np
+# from matrixlab import Matrix, MatrixError, SingularMatrixError
 
-A = Matrix([[1, 2], [2, 4]])          # from a list
-B = Matrix(np.array([[5, 6], [7, 8]]))  # or from an ndarray
+# A = Matrix([[1, 2], [2, 4]])          # from a list
+# B = Matrix(np.array([[5, 6], [7, 8]]))  # or from an ndarray
 
-print(A + B)            # [[ 6  8] [10 12]]
-print(A - B)
-print(A @ B)            # matrix multiplication
-print(A.hadamard(B))    # element-wise
-print(A * 3, 3 * A)     # scalar, both orders
-print(A.T)              # transpose
-print(A.inverse())      # float64 result
+# print(A + B)            # [[ 6  8] [10 12]]
+# print(A - B)
+# print(A @ B)            # matrix multiplication
+# print(A.hadamard(B))    # element-wise
+# print(A * 3, 3 * A)     # scalar, both orders
+# print(A.T)              # transpose
+# print(A.inverse())      # float64 result
 
+from matrix_ui import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
