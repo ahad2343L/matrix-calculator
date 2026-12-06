@@ -15,5 +15,4 @@ where = ["src"]
 testpaths = ["tests"]
 
 [project.scripts]
-matrix = "matrix_cli.repl:main"
 matrix-ui = "matrix_ui.app:main"
