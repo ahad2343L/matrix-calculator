@@ -85,9 +85,6 @@ class Matrix:
              raise MatrixError("Determinant is too large to represent")
         return round(det) if self._data.dtype.kind in "iu" else det
         
-        
-        
-
     def inverse(self, max_cond: float | None = None) -> Matrix:
         if self.shape[0] != self.shape[1]:
             raise MatrixError(f"Matrix must be square, got shape {self.shape}")
