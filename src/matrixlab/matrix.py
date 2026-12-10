@@ -77,6 +77,17 @@ class Matrix:
         self._require_same_shape(other)
         return Matrix(np.multiply(self._data, other._data))
 
+    def determinant(self) -> float:
+        if self.shape[0] != self.shape[1]:
+            raise MatrixError(f"Determinant needs a square matrix, got shape {self.shape}")
+        det = float(np.linalg.det(self._data.astype(np.float64)))
+        if not np.isfinite(det):
+             raise MatrixError("Determinant is too large to represent")
+        return round(det) if self._data.dtype.kind in "iu" else det
+        
+        
+        
+
     def inverse(self, max_cond: float | None = None) -> Matrix:
         if self.shape[0] != self.shape[1]:
             raise MatrixError(f"Matrix must be square, got shape {self.shape}")
