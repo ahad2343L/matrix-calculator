@@ -7,3 +7,4 @@ dist/
 build/
 test.py
 test.ipynb
+requirements.txt
