@@ -37,7 +37,7 @@ def matrix_table(m: Matrix, precision: int) -> Table:
 
 
 def result_panel(title: str, inputs: Sequence[Labelled],
-                 result: Matrix, precision: int) -> Panel:
+                 result: Matrix | Scalar, precision: int) -> Panel:
     parts: list[RenderableType] = []
     for label, value in inputs:
         if isinstance(value, Matrix):
@@ -46,12 +46,19 @@ def result_panel(title: str, inputs: Sequence[Labelled],
             parts.append(Text(f"{label}: {format_number(value, precision)}", style="accent"))
         parts.append(Text())
 
-    rows, cols = result.shape
+    if isinstance(result, Matrix):
+        rows, cols = result.shape
+        shown: RenderableType = matrix_table(result, precision)
+        dims = f"{rows} × {cols}  ({result.data.dtype})"
+    else:
+        shown = Text(format_number(result, precision), style="bold")
+        dims = "scalar"
+
     parts += [
         Text("RESULT:", style="ok"),
-        matrix_table(result, precision),
+        shown,
         Text(),
-        Text.assemble(("Dimensions: ", "muted"), f"{rows} × {cols}  ({result.data.dtype})"),
+        Text.assemble(("Dimensions: ", "muted"), dims),
         Text.assemble(("Status:     ", "muted"), ("✓ Success", "ok")),
     ]
     return Panel(

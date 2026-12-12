@@ -16,13 +16,14 @@ from .prompts import Cancelled, ask
 from .styles import PANEL_WIDTH
 
 Arity = Literal["binary", "unary", "scalar"]
+Result = Matrix | int | float
 
 
 @dataclass(frozen=True, slots=True)
 class Operation:
     title: str
     arity: Arity
-    run: Callable[..., Matrix]  # calls the backend; no math lives here
+    run: Callable[..., Result]  # calls the backend; no math lives here
 
 
 # Only what matrixlab.Matrix actually provides.
@@ -34,6 +35,7 @@ OPERATIONS: tuple[Operation, ...] = (
     Operation("Scalar Multiplication", "scalar", lambda a, k: a * k),
     Operation("Transpose", "unary", lambda a: a.T),
     Operation("Inverse", "unary", lambda a: a.inverse()),
+    Operation("Determinant", "unary", lambda a: a.determinant()),
 )
 
 
