@@ -50,7 +50,7 @@ Matrix Calculator is a command-line application for performing common linear alg
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/matrix-calculator.git
+git clone https://github.com/ahad2343L/matrix-calculator.git
 cd matrix-calculator
 
 # (Recommended) create a virtual environment
@@ -124,7 +124,7 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
 ## Author
 
-**Abdul Ahad** — [GitHub](https://github.com/<your-username>)
+**Abdul Ahad** — [GitHub](https://github.com/ahad2343L)
 
 ---
 
