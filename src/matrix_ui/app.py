@@ -16,7 +16,7 @@ from .prompts import Cancelled, ask_number, pause
 from .styles import DEFAULT_PRECISION, THEME
 
 # User-caused failures: show a message and stay in the app. Anything else is a bug.
-USER_ERRORS = (MatrixError, TypeError)
+USER_ERRORS = (MatrixError,)
 
 
 def _collect(console: Console, op: Operation, precision: int):

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
+import numpy as np
 from matrixlab import Matrix
 from rich import box
 from rich.console import Console, Group, RenderableType
@@ -16,8 +17,16 @@ Scalar = int | float
 Labelled = tuple[str, "Matrix | Scalar"]
 
 
-def format_number(x: Scalar, precision: int) -> str:
-    return str(x) if isinstance(x, int) else f"{x:.{precision}g}"
+def format_number(x: Scalar | np.number, precision: int) -> str:
+    if isinstance(x, (bool, np.bool_)):
+        return str(x)
+    if isinstance(x, (int, np.integer)):
+        return str(int(x))
+    val = float(x)
+    if val == 0.0:
+        val = 0.0  # normalize -0.0 so it never renders as "-0"
+    formatted = f"{val:.{precision}g}"
+    return "0" if formatted == "-0" else formatted
 
 
 def matrix_table(m: Matrix, precision: int) -> Table:

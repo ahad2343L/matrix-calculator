@@ -8,13 +8,10 @@ from .validator import Validator
 
 Matrix = NDArray[np.number]
 
-_BASE = Validator(IS_NDARRAY, NON_EMPTY, NUMERIC_DTYPE, FINITE)
-
 # ndim must be checked right after IS_NDARRAY and before NON_EMPTY/etc.,
-# so build the ordered chains explicitly.
+# so build the ordered chain explicitly.
 MATRIX = Validator(IS_NDARRAY, has_ndim(2), NON_EMPTY, NUMERIC_DTYPE, FINITE)
 SQUARE_MATRIX = MATRIX.extend(SQUARE)
-VECTOR = Validator(IS_NDARRAY, has_ndim(1), NON_EMPTY, NUMERIC_DTYPE, FINITE)
 
 
 def validate_matrix(M: object, name: str, *, square: bool = False) -> Matrix:

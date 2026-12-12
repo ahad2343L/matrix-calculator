@@ -10,6 +10,8 @@ from .display import Scalar, show_error
 
 CANCEL_WORDS = frozenset({"q", "quit", "cancel", "back"})
 _SPLIT = re.compile(r"[,\s]+")
+INT64_MIN = -(2**63)
+INT64_MAX = 2**63 - 1
 
 
 class Cancelled(Exception):
@@ -28,11 +30,17 @@ def ask(console: Console, prompt: str) -> str:
 
 
 def parse_number(text: str) -> Scalar:
-    """Parse an int or a finite float; raise ValueError otherwise."""
+    """Parse a 64-bit signed int or a finite float; raise ValueError otherwise."""
     try:
-        return int(text)
+        value = int(text)
     except ValueError:
         pass
+    else:
+        if not INT64_MIN <= value <= INT64_MAX:
+            raise ValueError(
+                f"integer '{text}' is out of 64-bit range ({INT64_MIN} to {INT64_MAX})"
+            )
+        return value
     try:
         value = float(text)
     except ValueError:

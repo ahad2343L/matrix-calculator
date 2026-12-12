@@ -38,7 +38,7 @@ def enter_matrix(console: Console, label: str, precision: int) -> Matrix:
 
         try:
             matrix = Matrix(data)
-        except (MatrixError, TypeError) as exc:
+        except MatrixError as exc:
             show_error(console, f"Cannot build matrix: {exc}")
             continue
 
